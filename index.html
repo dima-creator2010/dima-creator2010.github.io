@@ -5,45 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Портфолио Python-разработчика</title>
     <style>
-        body { font-family: sans-serif; background: #f4f4f4; color: #333; margin: 0; padding: 20px; }
-        h1 { text-align: center; color: #2c3e50; }
-        .project { background: white; margin: 20px auto; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 600px; }
-        .project h2 { margin-top: 0; color: #3498db; }
-        .tech { color: #7f8c8d; font-size: 0.9em; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; color: #1a252f; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 30px; }
+        
+        .project { background: white; margin-bottom: 25px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .project:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        
+        .project-img { width: 100%; height: 250px; object-fit: cover; object-position: top; border-bottom: 1px solid #eee; }
+        .project-content { padding: 20px; }
+        .project h2 { margin-top: 0; color: #2980b9; font-size: 1.4em; }
+        .project p { line-height: 1.6; color: #555; }
+        .tech { display: inline-block; background: #e8f4f8; color: #2980b9; padding: 5px 10px; border-radius: 5px; font-size: 0.85em; font-weight: 600; margin-top: 10px; }
+        
+        .contact-btn { display: block; width: 250px; margin: 40px auto; text-align: center; background: #0088cc; color: white; padding: 15px; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.1em; transition: background 0.3s; }
+        .contact-btn:hover { background: #006699; }
     </style>
 </head>
 <body>
-    <h1>Привет, я Python-разработчик</h1>
-    <p style="text-align: center;">Создаю Telegram-ботов и автоматизирую задачи.</p>
+    <div class="container">
+        <h1>Привет, я Python-разработчик</h1>
+        <p class="subtitle">Создаю Telegram-ботов и автоматизирую задачи</p>
 
-    <div class="project">
-        <h2>📄 Умный сканер документов</h2>
-        <p>Бот распознает текст с фото чеков и выгружает данные в Excel.</p>
-        <p class="tech">Стек: Python, Aiogram, OCR, GigaChat</p>
-    </div>
+        <!-- Проект 1 -->
+        <div class="project">
+            <img src="scanner.png" alt="Умный сканер" class="project-img">
+            <div class="project-content">
+                <h2>📄 Умный сканер документов</h2>
+                <p>Бот распознает текст с фото чеков и выгружает данные в Excel. Использует OCR и нейросеть для точного извлечения данных.</p>
+                <span class="tech">Python, Aiogram, OCR, GigaChat</span>
+            </div>
+        </div>
 
-    <div class="project">
-        <h2>🎙️ Голосовой переводчик</h2>
-        <p>Переводит текст и голосовые сообщения в обе стороны.</p>
-        <p class="tech">Стек: Python, Aiogram, Whisper, GigaChat</p>
-    </div>
+        <!-- Проект 2 -->
+        <div class="project">
+            <img src="translator.png" alt="Голосовой переводчик" class="project-img">
+            <div class="project-content">
+                <h2>🎙️ Голосовой переводчик</h2>
+                <p>Переводит текст и голосовые сообщения в обе стороны. Понимает речь через Whisper и использует LLM для качественного перевода.</p>
+                <span class="tech">Python, Aiogram, Whisper, GigaChat</span>
+            </div>
+        </div>
 
-    <div class="project">
-        <h2>📚 Конспектёр SummariZER</h2>
-        <p>Делает краткие выжимки из статей, PDF и Word документов.</p>
-        <p class="tech">Стек: Python, Aiogram, BeautifulSoup, GigaChat</p>
-    </div>
+        <!-- Проект 3 -->
+        <div class="project">
+            <img src="summarizer.png" alt="Конспектёр" class="project-img">
+            <div class="project-content">
+                <h2>📚 Конспектёр SummariZER</h2>
+                <p>Делает краткие выжимки из статей, PDF и Word документов. Экономит время на чтении, выделяя главное.</p>
+                <span class="tech">Python, Aiogram, BeautifulSoup, GigaChat</span>
+            </div>
+        </div>
 
-    <div class="project">
-        <h2>💼 FreelanceTracker</h2>
-        <p>Помогает фрилансерам вести учет заказов и считать заработок.</p>
-        <p class="tech">Стек: Python, Aiogram, SQLite, FSM</p>
-    </div>
-    
-    <div class="project">
-        <h2>🔍 JobFinder</h2>
-        <p>Ищет IT-вакансии на Хабр Карьере по запросу.</p>
-        <p class="tech">Стек: Python, Aiogram, httpx, API</p>
+        <!-- Проект 4 -->
+        <div class="project">
+            <img src="freelance.png" alt="FreelanceTracker" class="project-img">
+            <div class="project-content">
+                <h2>💼 FreelanceTracker</h2>
+                <p>Помогает фрилансерам вести учет заказов и считать заработок. Работает с валютами и курсами ЦБ.</p>
+                <span class="tech">Python, Aiogram, SQLite, FSM</span>
+            </div>
+        </div>
+
+        <!-- Проект 5 -->
+        <div class="project">
+            <img src="jobfinder.png" alt="JobFinder" class="project-img">
+            <div class="project-content">
+                <h2>🔍 JobFinder</h2>
+                <p>Ищет IT-вакансии на Хабр Карьере по запросу. Показывает зарплату, компанию и прямую ссылку на вакансию.</p>
+                <span class="tech">Python, Aiogram, httpx, API</span>
+            </div>
+        </div>
+
+        <!-- Кнопка связи -->
+        <a href="https://t.me/Dimon_creator" class="contact-btn" target="_blank">✉️ Написать мне в Telegram</a>
     </div>
 </body>
 </html>
