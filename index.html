@@ -1,148 +1,101 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портфолио Python-разработчика</title>
+    <title>Python Developer Portfolio | AI & Telegram Bots</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; margin: 0; padding: 20px; }
         .container { max-width: 1200px; margin: 0 auto; }
         
-        h1 { text-align: center; color: #1a252f; margin-bottom: 5px; }
-        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
-        
-        /* Сетка для карточек */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            margin-bottom: 40px;
-        }
+        /* Шапка с языками */
+        .header { text-align: center; margin-bottom: 30px; position: relative; }
+        .lang-switch { position: absolute; top: 0; right: 0; display: flex; gap: 10px; }
+        .lang-btn { background: #fff; border: 1px solid #ccc; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .lang-btn:hover { background: #2980b9; color: white; border-color: #2980b9; }
 
+        h1 { color: #1a252f; margin-bottom: 5px; }
+        .subtitle { color: #7f8c8d; margin-bottom: 40px; }
+        
+        /* Сетка */
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+        
         .project { 
-            background: white; 
-            border-radius: 12px; 
-            overflow: hidden; 
+            background: white; border-radius: 12px; overflow: hidden; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
-            /* Плавная анимация для карточки */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            cursor: default;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            display: flex; flex-direction: column; 
         }
+        .project:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
         
-        /* Эффект при наведении на карточку */
-        .project:hover { 
-            transform: translateY(-8px) scale(1.02); /* Приподнимается и чуть увеличивается */
-            box-shadow: 0 12px 30px rgba(0,0,0,0.15); 
-        }
+        .project-img { width: 100%; height: 220px; object-fit: cover; object-position: top; border-bottom: 1px solid #eee; cursor: pointer; }
         
-        /* Картинка внутри карточки */
-        .project-img { 
-            width: 100%; 
-            height: 220px; 
-            object-fit: cover; 
-            object-position: top; 
-            border-bottom: 1px solid #eee; 
-            cursor: pointer; /* Курсор показывает, что можно кликнуть */
-            transition: opacity 0.2s;
-        }
-        .project-img:hover {
-            opacity: 0.85; /* Легкое затемнение при наведении на фото */
-        }
-        
-        .project-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; pointer-events: none; /* Чтобы клик по тексту не мешал, если захотим добавить ссылки */}
+        .project-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
         .project h2 { margin-top: 0; color: #2980b9; font-size: 1.2em; margin-bottom: 10px; }
         .project p { line-height: 1.5; color: #555; font-size: 0.9em; flex-grow: 1; }
         
-        .tech { 
-            display: inline-block; 
-            background: #e8f4f8; 
-            color: #2980b9; 
-            padding: 5px 10px; 
-            border-radius: 5px; 
-            font-size: 0.8em; 
-            font-weight: 600; 
-            margin-top: 15px;
-            align-self: flex-start;
-        }
+        .tech { display: inline-block; background: #e8f4f8; color: #2980b9; padding: 5px 10px; border-radius: 5px; font-size: 0.8em; font-weight: 600; margin-top: 15px; align-self: flex-start; }
 
-        /* Кнопка связи */
         .contact-btn { display: block; width: 250px; margin: 0 auto; text-align: center; background: #0088cc; color: white; padding: 15px; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.1em; transition: background 0.3s; }
         .contact-btn:hover { background: #006699; }
 
-        /* --- Стили для модального окна (полноэкранное фото) --- */
-        #imageModal {
-            display: none; /* Скрыто по умолчанию */
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.85); /* Темный фон */
-            justify-content: center;
-            align-items: center;
-            cursor: zoom-out;
-        }
-        #imageModal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-            animation: zoomIn 0.3s ease; /* Анимация появления */
-        }
-
-        /* Анимация открытия фото */
-        @keyframes zoomIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
+        /* Модальное окно */
+        #imageModal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); justify-content: center; align-items: center; cursor: zoom-out; }
+        #imageModal img { max-width: 90%; max-height: 90%; border-radius: 8px; }
+        
         /* Адаптивность */
-        @media (max-width: 900px) {
-            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { 
+            .projects-grid { grid-template-columns: 1fr; } 
+            .lang-switch { position: relative; justify-content: center; margin-bottom: 20px; }
         }
-        @media (max-width: 600px) {
-            .projects-grid { grid-template-columns: 1fr; }
-            .project-img { height: 250px; }
-        }
+
+        /* Класс для скрытия переведенных элементов (используется скриптом) */
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Привет, я Python-разработчик</h1>
-        <p class="subtitle">Создаю Telegram-ботов и автоматизирую задачи</p>
+        <!-- Кнопки переключения языка -->
+        <div class="lang-switch">
+            <button class="lang-btn" onclick="changeLang('ru')">RU</button>
+            <button class="lang-btn" onclick="changeLang('en')">EN</button>
+        </div>
+
+        <div class="header">
+            <h1 class="translate">Python Developer & AI Integrator</h1>
+            <p class="subtitle translate">I build intelligent Telegram bots and automate workflows using LLMs.</p>
+        </div>
 
         <div class="projects-grid">
             
             <!-- Проект 1 -->
             <div class="project">
-                <img src="scanner.png" alt="Умный сканер" class="project-img" onclick="openImage(this.src)">
+                <img src="scanner.png" alt="Smart Scanner" class="project-img" onclick="openImage(this.src)">
                 <div class="project-content">
-                    <h2>📄 Умный сканер</h2>
-                    <p>Бот распознает текст с фото чеков и выгружает данные в Excel. Использует OCR и нейросеть для точного извлечения данных.</p>
-                    <span class="tech">Python, Aiogram, OCR, GigaChat</span>
+                    <h2>📄 Smart Document Scanner</h2>
+                    <p class="translate">Bot that extracts text from photos of receipts using OCR and structures data into Excel via Vision LLMs.</p>
+                    <span class="tech">Python, Aiogram, OCR, OpenAI Vision</span>
                 </div>
             </div>
 
             <!-- Проект 2 -->
             <div class="project">
-                <img src="translator.png" alt="Голосовой переводчик" class="project-img" onclick="openImage(this.src)">
+                <img src="translator.png" alt="Voice Translator" class="project-img" onclick="openImage(this.src)">
                 <div class="project-content">
-                    <h2>🎙️ Переводчик</h2>
-                    <p>Переводит текст и голосовые сообщения в обе стороны. Понимает речь через Whisper и использует LLM для качественного перевода.</p>
-                    <span class="tech">Python, Aiogram, Whisper, GigaChat</span>
+                    <h2>🎙️ Voice & Text Translator</h2>
+                    <p class="translate">Real-time translation bot for voice and text messages using Whisper for speech recognition and LLMs for accurate translation.</p>
+                    <span class="tech">Python, Aiogram, Whisper, OpenAI API</span>
                 </div>
             </div>
 
             <!-- Проект 3 -->
             <div class="project">
-                <img src="summarizer.png" alt="Конспектёр" class="project-img" onclick="openImage(this.src)">
+                <img src="summarizer.png" alt="Summarizer" class="project-img" onclick="openImage(this.src)">
                 <div class="project-content">
-                    <h2>📚 Конспектёр</h2>
-                    <p>Делает краткие выжимки из статей, PDF и Word документов. Экономит время на чтении, выделяя главное.</p>
-                    <span class="tech">Python, Aiogram, BeautifulSoup, GigaChat</span>
+                    <h2>📚 AI Summarizer</h2>
+                    <p class="translate">Generates concise summaries from articles, PDFs, and Word documents. Saves reading time by extracting key insights.</p>
+                    <span class="tech">Python, Aiogram, BeautifulSoup, LLM</span>
                 </div>
             </div>
 
@@ -150,8 +103,8 @@
             <div class="project">
                 <img src="freelance.png" alt="FreelanceTracker" class="project-img" onclick="openImage(this.src)">
                 <div class="project-content">
-                    <h2>💼 FreelanceTracker</h2>
-                    <p>Помогает фрилансерам вести учет заказов и считать заработок. Работает с валютами и курсами ЦБ.</p>
+                    <h2>💼 Freelance Tracker</h2>
+                    <p class="translate">CRM bot for freelancers to manage orders, track deadlines, and calculate earnings with multi-currency support.</p>
                     <span class="tech">Python, Aiogram, SQLite, FSM</span>
                 </div>
             </div>
@@ -160,47 +113,72 @@
             <div class="project">
                 <img src="jobfinder.png" alt="JobFinder" class="project-img" onclick="openImage(this.src)">
                 <div class="project-content">
-                    <h2>🔍 JobFinder</h2>
-                    <p>Ищет IT-вакансии на Хабр Карьере по запросу. Показывает зарплату, компанию и прямую ссылку на вакансию.</p>
-                    <span class="tech">Python, Aiogram, httpx, API</span>
+                    <h2>🔍 IT Job Finder</h2>
+                    <p class="translate">Scraper bot that searches IT vacancies on Habr Career by query, showing salary, company, and direct links.</p>
+                    <span class="tech">Python, Aiogram, httpx, REST API</span>
                 </div>
             </div>
 
-            <!-- Проект 6 (Заглушка) -->
-            <div class="project" style="display: flex; align-items: center; justify-content: center; background: #eef2f5; border: 2px dashed #bdc3c7; box-shadow: none; transition: none;">
-                <div class="project-content" style="text-align: center; color: #7f8c8d; pointer-events: auto;">
-                    <h2>🚀 Ваш проект</h2>
-                    <p>Здесь может быть ваш заказ. Напишите мне!</p>
+            <!-- Проект 6 -->
+            <div class="project" style="display: flex; align-items: center; justify-content: center; background: #eef2f5; border: 2px dashed #bdc3c7; box-shadow: none;">
+                <div class="project-content" style="text-align: center; color: #7f8c8d;">
+                    <h2>🚀 Your Project Here</h2>
+                    <p class="translate">Let's build something great together. Contact me!</p>
                 </div>
             </div>
 
         </div>
 
-        <a href="https://t.me/ТВОЙ_НИКНЕЙМ_В_ТЕЛЕГРАМЕ" class="contact-btn" target="_blank">✉️ Написать мне в Telegram</a>
+        <!-- Кнопка связи (замени на свой ник) -->
+        <a href="https://t.me/ТВОЙ_НИКНЕЙМ_В_ТЕЛЕГРАМЕ" class="contact-btn" target="_blank">✉️ Contact Me on Telegram</a>
     </div>
 
-    <!-- Модальное окно для просмотра фото -->
+    <!-- Модальное окно -->
     <div id="imageModal" onclick="closeImage()">
-        <img id="modalImg" src="" alt="Увеличенное фото">
+        <img id="modalImg" src="" alt="Zoomed photo">
     </div>
 
-    <!-- Скрипт для управления окном с фото -->
     <script>
+        // Логика для фото
         function openImage(src) {
             document.getElementById('imageModal').style.display = 'flex';
             document.getElementById('modalImg').src = src;
         }
-
         function closeImage() {
             document.getElementById('imageModal').style.display = 'none';
         }
-
-        // Закрытие по нажатию на клавишу Esc
         document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape") {
-                closeImage();
-            }
+            if (event.key === "Escape") closeImage();
         });
+
+        // Логика для перевода (используем встроенный Google Translate)
+        function changeLang(lang) {
+            // Сохраняем выбор пользователя
+            localStorage.setItem('siteLang', lang);
+            
+            // Если выбран английский, возвращаем оригинал (просто перезагружаем)
+            if (lang === 'en') {
+                document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                location.reload();
+                return;
+            }
+
+            // Если русский - включаем Google Translate
+            if (lang === 'ru') {
+                var domain = window.location.hostname;
+                document.cookie = "googtrans=/en/ru; path=/;";
+                document.cookie = "googtrans=/en/ru; domain=" + domain + "; path=/;";
+                location.reload();
+            }
+        }
+
+        // При загрузке страницы проверяем сохраненный язык
+        window.onload = function() {
+            let savedLang = localStorage.getItem('siteLang');
+            if (savedLang === 'ru' && document.cookie.indexOf('googtrans=/en/ru') === -1) {
+                changeLang('ru');
+            }
+        };
     </script>
 </body>
 </html>
