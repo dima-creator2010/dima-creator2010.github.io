@@ -1,184 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Developer Portfolio | AI & Telegram Bots</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; margin: 0; padding: 20px; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        
-        /* Шапка с языками */
-        .header { text-align: center; margin-bottom: 30px; position: relative; }
-        .lang-switch { position: absolute; top: 0; right: 0; display: flex; gap: 10px; }
-        .lang-btn { background: #fff; border: 1px solid #ccc; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
-        .lang-btn:hover { background: #2980b9; color: white; border-color: #2980b9; }
-
-        h1 { color: #1a252f; margin-bottom: 5px; }
-        .subtitle { color: #7f8c8d; margin-bottom: 40px; }
-        
-        /* Сетка */
-        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
-        
-        .project { 
-            background: white; border-radius: 12px; overflow: hidden; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
-            transition: transform 0.3s ease, box-shadow 0.3s ease; 
-            display: flex; flex-direction: column; 
-        }
-        .project:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
-        
-        .project-img { width: 100%; height: 220px; object-fit: cover; object-position: top; border-bottom: 1px solid #eee; cursor: pointer; }
-        
-        .project-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
-        .project h2 { margin-top: 0; color: #2980b9; font-size: 1.2em; margin-bottom: 10px; }
-        .project p { line-height: 1.5; color: #555; font-size: 0.9em; flex-grow: 1; }
-        
-        .tech { display: inline-block; background: #e8f4f8; color: #2980b9; padding: 5px 10px; border-radius: 5px; font-size: 0.8em; font-weight: 600; margin-top: 15px; align-self: flex-start; }
-
-        .contact-btn { display: block; width: 250px; margin: 0 auto; text-align: center; background: #0088cc; color: white; padding: 15px; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.1em; transition: background 0.3s; }
-        .contact-btn:hover { background: #006699; }
-
-        /* Модальное окно */
-        #imageModal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); justify-content: center; align-items: center; cursor: zoom-out; }
-        #imageModal img { max-width: 90%; max-height: 90%; border-radius: 8px; }
-        
-        /* Адаптивность */
-        @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 600px) { 
-            .projects-grid { grid-template-columns: 1fr; } 
-            .lang-switch { position: relative; justify-content: center; margin-bottom: 20px; }
-        }
-
-        /* Класс для скрытия переведенных элементов (используется скриптом) */
-        .hidden { display: none !important; }
-    </style>
+    <title>Портфолио Python-разработчика</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <!-- Кнопки переключения языка -->
-        <div class="lang-switch">
-            <button class="lang-btn" onclick="changeLang('ru')">RU</button>
-            <button class="lang-btn" onclick="changeLang('en')">EN</button>
-        </div>
-
-        <div class="header">
-            <h1 class="translate">Python Developer & AI Integrator</h1>
-            <p class="subtitle translate">I build intelligent Telegram bots and automate workflows using LLMs.</p>
-        </div>
+        <h1>Привет, я Python-разработчик</h1>
+        <p class="subtitle">Создаю Telegram-ботов, Mini Apps и автоматизирую задачи</p>
 
         <div class="projects-grid">
             
-            <!-- Проект 1 -->
+            <!-- Проект 1: Сканер -->
             <div class="project">
-                <img src="scanner.png" alt="Smart Scanner" class="project-img" onclick="openImage(this.src)">
+                <img src="scanner.png" alt="Умный сканер" class="project-img" onclick="openGallery(['scanner.png'], 0)">
                 <div class="project-content">
-                    <h2>📄 Smart Document Scanner</h2>
-                    <p class="translate">Bot that extracts text from photos of receipts using OCR and structures data into Excel via Vision LLMs.</p>
-                    <span class="tech">Python, Aiogram, OCR, OpenAI Vision</span>
+                    <h2>📄 Умный сканер</h2>
+                    <p>Бот распознает текст с фото чеков и выгружает данные в Excel. Использует OCR и нейросеть для точного извлечения данных.</p>
+                    <span class="tech">Python, Aiogram, OCR, GigaChat</span>
                 </div>
             </div>
 
-            <!-- Проект 2 -->
+            <!-- Проект 2: Переводчик -->
             <div class="project">
-                <img src="translator.png" alt="Voice Translator" class="project-img" onclick="openImage(this.src)">
+                <img src="translator.png" alt="Голосовой переводчик" class="project-img" onclick="openGallery(['translator.png'], 0)">
                 <div class="project-content">
-                    <h2>🎙️ Voice & Text Translator</h2>
-                    <p class="translate">Real-time translation bot for voice and text messages using Whisper for speech recognition and LLMs for accurate translation.</p>
-                    <span class="tech">Python, Aiogram, Whisper, OpenAI API</span>
+                    <h2>🎙️ Переводчик</h2>
+                    <p>Переводит текст и голосовые сообщения в обе стороны. Понимает речь через Whisper и использует LLM для качественного перевода.</p>
+                    <span class="tech">Python, Aiogram, Whisper, GigaChat</span>
                 </div>
             </div>
 
-            <!-- Проект 3 -->
+            <!-- Проект 3: Конспектёр -->
             <div class="project">
-                <img src="summarizer.png" alt="Summarizer" class="project-img" onclick="openImage(this.src)">
+                <img src="summarizer.png" alt="Конспектёр" class="project-img" onclick="openGallery(['summarizer.png'], 0)">
                 <div class="project-content">
-                    <h2>📚 AI Summarizer</h2>
-                    <p class="translate">Generates concise summaries from articles, PDFs, and Word documents. Saves reading time by extracting key insights.</p>
-                    <span class="tech">Python, Aiogram, BeautifulSoup, LLM</span>
+                    <h2>📚 Конспектёр</h2>
+                    <p>Делает краткие выжимки из статей, PDF и Word документов. Экономит время на чтении, выделяя главное.</p>
+                    <span class="tech">Python, Aiogram, BeautifulSoup, GigaChat</span>
                 </div>
             </div>
 
-            <!-- Проект 4 -->
+            <!-- Проект 4: FreelanceTracker -->
             <div class="project">
-                <img src="freelance.png" alt="FreelanceTracker" class="project-img" onclick="openImage(this.src)">
+                <img src="freelance.png" alt="FreelanceTracker" class="project-img" onclick="openGallery(['freelance.png'], 0)">
                 <div class="project-content">
-                    <h2>💼 Freelance Tracker</h2>
-                    <p class="translate">CRM bot for freelancers to manage orders, track deadlines, and calculate earnings with multi-currency support.</p>
+                    <h2>💼 FreelanceTracker</h2>
+                    <p>Помогает фрилансерам вести учет заказов и считать заработок. Работает с валютами и курсами ЦБ.</p>
                     <span class="tech">Python, Aiogram, SQLite, FSM</span>
                 </div>
             </div>
 
-            <!-- Проект 5 -->
+            <!-- Проект 5: JobFinder -->
             <div class="project">
-                <img src="jobfinder.png" alt="JobFinder" class="project-img" onclick="openImage(this.src)">
+                <img src="jobfinder.png" alt="JobFinder" class="project-img" onclick="openGallery(['jobfinder.png'], 0)">
                 <div class="project-content">
-                    <h2>🔍 IT Job Finder</h2>
-                    <p class="translate">Scraper bot that searches IT vacancies on Habr Career by query, showing salary, company, and direct links.</p>
-                    <span class="tech">Python, Aiogram, httpx, REST API</span>
+                    <h2>🔍 JobFinder</h2>
+                    <p>Ищет IT-вакансии на Хабр Карьере по запросу. Показывает зарплату, компанию и прямую ссылку на вакансию.</p>
+                    <span class="tech">Python, Aiogram, httpx, API</span>
                 </div>
             </div>
 
-            <!-- Проект 6 -->
-            <div class="project" style="display: flex; align-items: center; justify-content: center; background: #eef2f5; border: 2px dashed #bdc3c7; box-shadow: none;">
-                <div class="project-content" style="text-align: center; color: #7f8c8d;">
-                    <h2>🚀 Your Project Here</h2>
-                    <p class="translate">Let's build something great together. Contact me!</p>
+            <!-- Проект 6: Mini App с ГАЛЕРЕЕЙ -->
+            <div class="project">
+                <img src="techstore-1.png" alt="Telegram Mini App" class="project-img" 
+                     onclick="openGallery(['techstore-1.png', 'techstore-2.png', 'techstore-3.png'], 0)">
+                <div class="project-content">
+                    <h2>💻 Telegram Mini App</h2>
+                    <p>Полноценный магазин электроники внутри Telegram с корзиной и оформлением заказов.</p>
+                    <span class="tech">Python, FastAPI, Aiogram, JS, SQLite</span>
                 </div>
             </div>
 
         </div>
 
-        <!-- Кнопка связи (замени на свой ник) -->
-        <a href="https://t.me/Dimon_creator" class="contact-btn" target="_blank">✉️ Contact Me on Telegram</a>
+        <a href="https://t.me/ТВОЙ_НИКНЕЙМ_В_ТЕЛЕГРАМЕ" class="contact-btn" target="_blank">✉️ Написать мне в Telegram</a>
     </div>
 
-    <!-- Модальное окно -->
+    <!-- Модальное окно для просмотра фото со стрелками -->
     <div id="imageModal" onclick="closeImage()">
-        <img id="modalImg" src="" alt="Zoomed photo">
+        <span id="prevBtn" onclick="prevImage(event)">&#10094;</span>
+        <img id="modalImg" src="" alt="Увеличенное фото">
+        <span id="nextBtn" onclick="nextImage(event)">&#10095;</span>
     </div>
 
     <script>
-        // Логика для фото
-        function openImage(src) {
+        let currentGalleryImages = [];
+        let currentImageIndex = 0;
+
+        function openGallery(images, index) {
+            currentGalleryImages = images;
+            currentImageIndex = index;
             document.getElementById('imageModal').style.display = 'flex';
-            document.getElementById('modalImg').src = src;
+            updateModalImage();
         }
+
+        function updateModalImage() {
+            document.getElementById('modalImg').src = currentGalleryImages[currentImageIndex];
+            
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Показываем стрелки только если картинок больше одной
+            if (currentGalleryImages.length > 1) {
+                prevBtn.style.display = 'block';
+                nextBtn.style.display = 'block';
+            } else {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        function nextImage(event) {
+            event.stopPropagation();
+            currentImageIndex = (currentImageIndex + 1) % currentGalleryImages.length;
+            updateModalImage();
+        }
+
+        function prevImage(event) {
+            event.stopPropagation();
+            currentImageIndex = (currentImageIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
+            updateModalImage();
+        }
+
         function closeImage() {
             document.getElementById('imageModal').style.display = 'none';
         }
+
         document.addEventListener('keydown', function(event) {
             if (event.key === "Escape") closeImage();
+            if (event.key === "ArrowRight") nextImage(event);
+            if (event.key === "ArrowLeft") prevImage(event);
         });
-
-        // Логика для перевода (используем встроенный Google Translate)
-        function changeLang(lang) {
-            // Сохраняем выбор пользователя
-            localStorage.setItem('siteLang', lang);
-            
-            // Если выбран английский, возвращаем оригинал (просто перезагружаем)
-            if (lang === 'en') {
-                document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-                location.reload();
-                return;
-            }
-
-            // Если русский - включаем Google Translate
-            if (lang === 'ru') {
-                var domain = window.location.hostname;
-                document.cookie = "googtrans=/en/ru; path=/;";
-                document.cookie = "googtrans=/en/ru; domain=" + domain + "; path=/;";
-                location.reload();
-            }
-        }
-
-        // При загрузке страницы проверяем сохраненный язык
-        window.onload = function() {
-            let savedLang = localStorage.getItem('siteLang');
-            if (savedLang === 'ru' && document.cookie.indexOf('googtrans=/en/ru') === -1) {
-                changeLang('ru');
-            }
-        };
     </script>
 </body>
 </html>
