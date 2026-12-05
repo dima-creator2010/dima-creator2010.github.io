@@ -63,7 +63,7 @@
                 </div>
             </div>
 
-            <!-- Проект 6: Mini App с ГАЛЕРЕЕЙ -->
+            <!-- Проект 6: Mini App -->
             <div class="project">
                 <img src="techstore-1.png" alt="Telegram Mini App" class="project-img" 
                      onclick="openGallery(['techstore-1.png', 'techstore-2.png', 'techstore-3.png'], 0)">
@@ -74,9 +74,20 @@
                 </div>
             </div>
 
+            <!-- Проект 7: AI-Художник -->
+            <div class="project">
+                <img src="artbot-1.png" alt="AI-Художник" class="project-img" 
+                     onclick="openGallery(['artbot-1.png', 'artbot-2.png', 'artbot-3.png'], 0)">
+                <div class="project-content">
+                    <h2>🎨 AI-Художник (FLUX)</h2>
+                    <p>Бот-генератор картинок на нейросети FLUX с монетизацией через Telegram Stars. Реализована система лимитов и безлимит для администратора.</p>
+                    <span class="tech">Python, Aiogram, Cloudflare AI, SQLite, Stars</span>
+                </div>
+            </div>
+
         </div>
 
-        <a href="https://t.me/ТВОЙ_НИКНЕЙМ_В_ТЕЛЕГРАМЕ" class="contact-btn" target="_blank">✉️ Написать мне в Telegram</a>
+        <a href="https://t.me/@Dimon_creator" class="contact-btn" target="_blank">✉️ Написать мне в Telegram</a>
     </div>
 
     <!-- Модальное окно для просмотра фото со стрелками -->
@@ -103,7 +114,6 @@
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
             
-            // Показываем стрелки только если картинок больше одной
             if (currentGalleryImages.length > 1) {
                 prevBtn.style.display = 'block';
                 nextBtn.style.display = 'block';
