@@ -111,3 +111,18 @@ h1 { text-align: center; color: #1a252f; margin-bottom: 5px; }
     .project-img { height: 250px; }
     #prevBtn, #nextBtn { font-size: 30px; padding: 15px; }
 }
+/* Стили для ссылок в карточках */
+.project-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.project-link h2 {
+    transition: color 0.2s, transform 0.2s;
+}
+
+.project-link:hover h2 {
+    color: #00e5ff; /* Твой неоновый цвет */
+    transform: translateX(5px); /* Легкий сдвиг для интерактива */
+}
