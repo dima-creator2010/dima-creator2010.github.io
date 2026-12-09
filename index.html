@@ -49,15 +49,16 @@
                 </div>
             </div>
 
-            <!-- Проект 4: FreelanceTracker -->
+            <!-- Проект 4: FreelanceTracker (с галереей) -->
             <div class="project">
-                <img src="freelance.png" alt="FreelanceTracker" class="project-img" onclick="openGallery(['freelance.png'], 0)">
+                <img src="freelance-1.png" alt="FreelanceTracker" class="project-img" 
+                     onclick="openGallery(['freelance-1.png', 'freelance-2.png', 'freelance-3.png'], 0)">
                 <div class="project-content">
                     <a href="https://t.me/Freelance_order_helper_bot" target="_blank" class="project-link">
                         <h2>💼 FreelanceTracker</h2>
                     </a>
-                    <p>Помогает фрилансерам вести учет заказов и считать заработок. Работает с валютами и курсами ЦБ.</p>
-                    <span class="tech">Python, Aiogram, SQLite, FSM</span>
+                    <p>CRM для фрилансера. Переведен с SQLite на <b>PostgreSQL</b> (asyncpg). Считает статистику с пересчетом по курсу ЦБ РФ в реальном времени.</p>
+                    <span class="tech">Python, Aiogram, PostgreSQL, asyncpg, FSM</span>
                 </div>
             </div>
 
